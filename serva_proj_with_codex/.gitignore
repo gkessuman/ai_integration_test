@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Data artifacts (keep folder structure via .gitkeep when needed)
+data/**
+reports/profiling/**
+!data/**/
+!data/**/.gitkeep
+!reports/profiling/
+!reports/profiling/**/
+!reports/profiling/**/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak

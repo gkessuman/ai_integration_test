@@ -1,0 +1,12 @@
+# type(scope): short summary in imperative mood
+#
+# Why:
+# - what business/technical problem this change solves
+#
+# What:
+# - key changes made
+#
+# Validation:
+# - commands run
+# - row count checks (if data pipeline)
+# - generated artifacts paths

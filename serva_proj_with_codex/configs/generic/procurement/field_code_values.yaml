@@ -1,0 +1,452 @@
+metadata:
+  dataset_name: field_code_values
+  department: procurement
+  description: Procurement reference workbook with independent code-table sheets
+  source_system: legacy_erp
+  version: "1.1.0"
+
+source:
+  type: local
+  path: data/raw/procurement/Field Code Values.xlsx
+  sheet_strategy: split
+  sheets:
+    - name: Stocking Type
+      output_name: stocking_type
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: Order Policy Code
+      output_name: order_policy_code
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: Unit of Measures
+      output_name: unit_of_measures
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: GL Class
+      output_name: gl_class
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: Line Type
+      output_name: line_type
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Ln Ty": code
+        "Line Type Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: System Status Codes
+      output_name: system_status_codes
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: Companies
+      output_name: companies
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Company": code
+        "Name": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+    - name: System Order Types
+      output_name: system_order_types
+      header:
+        type: single
+        header_row: 0
+        remove_repeated: true
+      column_renames:
+        "Code": code
+        "Description": description
+      required_columns: [code, description]
+      data_types:
+        code: str
+        description: str
+      date_columns: []
+      unique_identifier:
+        columns: [code]
+        allow_nulls: true
+        action: flag
+      cleaning_rules:
+        strip_whitespace:
+          enabled: true
+          columns: all
+        remove_empty_rows:
+          enabled: true
+        standardize_nulls:
+          enabled: true
+          null_values: ["N/A", "NULL", "none", "-", "", " "]
+          columns: all
+        flag_negative_values:
+          enabled: false
+          columns: []
+      output:
+        base_path: data/cleaned/procurement
+        format: [csv, parquet]
+        csv:
+          enabled: true
+          encoding: utf-8-sig
+          overwrite: true
+        parquet:
+          enabled: true
+          engine: pyarrow
+          compression: snappy
+          overwrite: true
+        verify_row_count: true
+      profiling:
+        enabled: true
+        output_path: reports/profiling/{department}/{dataset_name}.md
+        non_blocking: true
+
+# Base sections retained for schema compatibility.
+header:
+  type: single
+  header_row: 0
+  remove_repeated: true
+
+column_renames: {}
+required_columns: []
+data_types: {}
+date_columns: []
+
+unique_identifier:
+  columns: []
+  allow_nulls: true
+  action: flag
+
+cleaning_rules:
+  strip_whitespace:
+    enabled: true
+    columns: all
+  remove_empty_rows:
+    enabled: true
+  standardize_nulls:
+    enabled: true
+    null_values: ["N/A", "NULL", "none", "-", "", " "]
+    columns: all
+  flag_negative_values:
+    enabled: false
+    columns: []
+
+output:
+  base_path: data/cleaned/procurement
+  format: [csv, parquet]
+  csv:
+    enabled: true
+    encoding: utf-8-sig
+    overwrite: true
+  parquet:
+    enabled: true
+    engine: pyarrow
+    compression: snappy
+    overwrite: true
+  verify_row_count: true
+
+profiling:
+  enabled: true
+  output_path: reports/profiling/{department}/{dataset_name}.md
+  non_blocking: true

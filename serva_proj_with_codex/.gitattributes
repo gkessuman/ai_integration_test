@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# Keep Windows scripts with CRLF when needed
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary formats
+*.parquet binary
+*.xlsx binary
+*.xls binary
+*.xlsm binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary

@@ -1,0 +1,74 @@
+metadata:
+  dataset_name: employees
+  department: hr
+  description: Example generic config
+  source_system: legacy_erp
+  version: "1.0.0"
+
+source:
+  type: local
+  path: data/raw/hr/employees_example.xlsx
+  sheet_strategy: single
+  sheet_name: Employees
+
+header:
+  type: single
+  header_row: 0
+  remove_repeated: true
+
+column_renames:
+  "Emp ID": employee_id
+  "Emp Name": employee_name
+  "Hire Date": hire_date
+  "Salary Amt": salary_amount
+
+required_columns:
+  - employee_id
+  - employee_name
+  - hire_date
+
+data_types:
+  employee_id: str
+  employee_name: str
+  hire_date: date
+  salary_amount: float
+
+date_columns:
+  - hire_date
+
+unique_identifier:
+  columns: [employee_id]
+  allow_nulls: false
+  action: flag
+
+cleaning_rules:
+  strip_whitespace:
+    enabled: true
+    columns: all
+  remove_empty_rows:
+    enabled: true
+  standardize_nulls:
+    enabled: true
+    null_values: ["N/A", "NULL", "none", "-", ""]
+    columns: all
+  flag_negative_values:
+    enabled: true
+    columns: [salary_amount]
+
+output:
+  base_path: data/cleaned/hr
+  csv:
+    enabled: true
+    encoding: utf-8-sig
+    overwrite: true
+  parquet:
+    enabled: true
+    engine: pyarrow
+    compression: snappy
+    overwrite: true
+  verify_row_count: true
+
+profiling:
+  enabled: true
+  output_path: reports/profiling/hr/employees.md
+  non_blocking: true

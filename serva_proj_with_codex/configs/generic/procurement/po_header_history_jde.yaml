@@ -1,0 +1,105 @@
+metadata:
+  dataset_name: po_header_history
+  department: procurement
+  description: JDE purchase order header historical extract
+  source_system: JDE
+  version: "1.0.0"
+
+source:
+  type: local
+  path: data/raw/procurement/PO Header History.xlsx
+  sheet_strategy: single
+  sheet_name: Sheet1
+
+header:
+  type: single
+  header_row: 0
+  remove_repeated: true
+
+column_renames:
+  "PO No": po_no
+  "PO Order Type": po_order_type
+  "Company No": company_no
+  "Branch": branch
+  "Currency": currency
+  "Base Currency": base_currency
+  "Vendor No": vendor_id
+  "Vendor Name": vendor_name
+  "Ship To Site": ship_to_site
+  "Delivery Site": delivery_site
+  "Buyer": buyer
+  "Buyer1": buyer1
+  "Terms": terms
+  "Order Date": order_date
+  "Order Request Date": order_request_date
+  "Order Promise Date": order_promise_date
+  "Ordered By": ordered_by
+
+required_columns:
+  - po_no
+  - po_order_type
+  - company_no
+  - vendor_id
+  - order_date
+
+data_types:
+  po_no: str
+  po_order_type: str
+  company_no: str
+  branch: str
+  currency: str
+  base_currency: str
+  vendor_no: str
+  vendor_name: str
+  ship_to_site: str
+  delivery_site: str
+  buyer: str
+  buyer1: str
+  terms: str
+  order_date: date
+  order_request_date: date
+  order_promise_date: date
+  ordered_by: str
+
+date_columns:
+  - order_date
+  - order_request_date
+  - order_promise_date
+
+unique_identifier:
+  columns: [po_no, po_order_type, company_no]
+  allow_nulls: false
+  action: flag
+
+cleaning_rules:
+  strip_whitespace:
+    enabled: true
+    columns: all
+  remove_empty_rows:
+    enabled: true
+  standardize_nulls:
+    enabled: true
+    null_values: ["N/A", "NULL", "none", "-", "", " "]
+    columns: all
+  flag_negative_values:
+    enabled: false
+    columns: []
+
+output:
+  base_path: data/cleaned/procurement
+  format: [csv, parquet]
+  csv:
+    enabled: true
+    encoding: utf-8-sig
+    overwrite: true
+  parquet:
+    enabled: true
+    engine: pyarrow
+    compression: snappy
+    overwrite: true
+  verify_row_count: true
+
+profiling:
+  enabled: true
+  output_path: reports/profiling/{department}/{dataset_name}.md
+  non_blocking: true
